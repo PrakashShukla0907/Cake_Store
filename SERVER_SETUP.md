@@ -113,12 +113,13 @@ Press `Ctrl+C` in the frontend terminal
 
 ## MongoDB Connection Status
 
-The backend will automatically attempt to connect to MongoDB. If you see:
+The backend connects to MongoDB before it starts listening. If the connection
+fails, the server exits instead of accepting requests that will time out. Check
+that `MONGODB_URI` is set in the environment used to start the backend. For
+MongoDB Atlas, also verify the database user's credentials and the project's
+Network Access allowlist.
 
 - ✅ `MongoDB connected successfully` - Database is connected
-- ⚠️ `MongoDB connection failed` - Database unavailable (API will still work for non-db operations)
-
-You can continue using the application even if MongoDB is temporarily unavailable, though data operations may fail.
 
 ---
 

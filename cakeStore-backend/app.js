@@ -37,12 +37,6 @@ app.use(
 
 app.use(morgan("dev"));
 
-// ---------- DATABASE CONNECTION (Non-blocking) ----------
-connectDB().catch((err) => {
-  console.error("Failed to connect to MongoDB:", err.message);
-  // Server will still start even if DB connection fails
-});
-
 // ---------- BASE ROUTE ----------
 app.get("/", (req, res) => {
   res.send("Bakery API v1 is running 🚀");
@@ -69,6 +63,20 @@ app.use("/api/v1/admin/notifications", adminNotificationRoutes);
 
 // ---------- SERVER ----------
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () =>
-  console.log(`Server running at http://localhost:${PORT}`),
-);
+
+const startServer = async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, () =>
+      console.log(`Server running at http://localhost:${PORT}`),
+    );
+  } catch (error) {
+    console.error(
+      "Unable to start server because MongoDB connection failed. Check MONGODB_URI, credentials, and network access:",
+      error.message,
+    );
+    process.exit(1);
+  }
+};
+
+startServer();

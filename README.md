@@ -73,6 +73,9 @@ cd Cake_Store
    ```bash
    npm run server
    ```
+   The backend starts only after it connects to MongoDB. If startup fails, verify
+   that `MONGODB_URI` is correct and that your database allows connections from
+   your current network (for Atlas, check the project's Network Access settings).
 
 ### 3. Frontend Setup
 1. Open a new terminal and navigate to the frontend directory from the project root:
